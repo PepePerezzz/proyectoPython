@@ -1,11 +1,19 @@
+from capturas_scary_movie_2 import (
+    CAPTURA_ELECCION_FINAL,
+    CAPTURAS_FINALES,
+    CAPTURAS_PRINCIPALES,
+    CAPTURAS_SECRETAS,
+)
+
+
 # Una línea por decisión: narración | acción A | acción B | réplica al elegir B.
 BLOQUES = (
     ("Prólogo", """
 En Hell House, Megan interrumpe la reunión con una voz que hace vibrar los vasos. Su madre busca el teléfono.|Llamar a Harris|Preguntar si quiere cantar|Megan pide un micrófono y todos esconden los suyos.
-Harris llega con un manual prestado. En la portada alguien escribió «Devolver el lunes».|Abrir el manual|Revisar el sello|La biblioteca ya le está cobrando recargo.
-La escalera da un crujido cada vez que alguien dice «demonio».|Subir en silencio|Decirlo otra vez|El tercer escalón cruje antes de que termines.
-Una lámpara se enciende sola en el rellano.|Aprovechar la luz|Dar las gracias|La lámpara se apaga. Quizá le dio pena.
-La puerta del cuarto golpea desde dentro.|Llamar a la puerta|Preguntar quién es|Del otro lado responden con otros tres golpes.
+Los sacerdotes llegan a la casa. Uno de ellos trajo un manual prestado. En la portada alguien escribió «Devolver el lunes».|Abrir el manual|Revisar el sello|La biblioteca ya le está cobrando recargo.
+Desde la entrada se oye crujir la escalera cada vez que alguien dice «demonio».|Subir en silencio|Decirlo otra vez|El tercer escalón cruje antes de que termines.
+Desde la entrada se ve una luz en el piso de arriba. Nadie quiere admitir que esperaba usar la visita como excusa para quedarse abajo.|Subir a ver a Megan|Preguntar si la luz se encendió sola|El otro sacerdote dice que por esta noche prefiere creer que no.
+En el cuarto de Megan todo está bañado de luz azul. Harris se toma un segundo antes de acercarse a la cama.|Saludar a Megan|Preguntar si puede acercarse|El silencio dura justo lo suficiente para que Harris desee haber preguntado desde abajo.
 Harris descubre que trajo un frasco sin etiqueta.|Dejarlo en la mesa|Leer la letra pequeña|Pone «no quitar la etiqueta».
 Megan hace levitar una silla justo cuando Harris iba a sentarse.|Seguir de pie|Pedir la silla|Baja un centímetro. Es lo más cerca que están de un acuerdo.
 El manual pide que todos mantengan la calma. La casa acaba de cerrar las ventanas.|Continuar la lectura|Leer esa parte en voz alta|La casa cierra también las cortinas.
@@ -39,7 +47,7 @@ Se oye a Hanson avisar que la cena está lista.|Bajar al comedor|Preguntar qué 
     ("Cena", """
 En la mesa han puesto una silla extra y nadie quiere preguntar para quién.|Sentarse con Brenda|Dejarle servilleta al invitado|La servilleta se dobla sola. Al menos alguien conoce el protocolo.
 Hanson trae una sopera que tintinea al acercarse a Dwight.|Pasar los platos|Preguntar si es sopa de cascabel|Era la cuchara. Hanson dice que los cascabeles se terminaron ayer.
-El detector pita debajo de la mesa.|Avisar a Dwight|Pitarle de vuelta|El detector gana por volumen y pierde por educación.
+Hanson trae el pavo con tanta ceremonia que Brenda se endereza en la silla. Luego ve cómo lo sirve y se vuelve a sentar despacito.|Pasar la bandeja a Ray|Preguntar si hay menú infantil|Hanson ofrece medio pavo. Brenda se refería a algo que viniera envuelto.
 Dwight deja su cuaderno abierto. Una lectura se repite a intervalos exactos.|Anotar el intervalo|Mirar el menú|El menú también se repite: sopa delante y sopa detrás.
 Brenda ve que un vaso se mueve apenas sobre el mantel.|Retirar el vaso|Apostar a qué lado va|Brenda gana. El vaso reclama la revancha con otro movimiento.
 Theo nota que nadie ha visto al profesor desde que sirvieron la sopa.|Ir a buscarlo juntos|Dejarle un plato|El plato desaparece antes de que consigan encontrar al profesor.
@@ -51,14 +59,14 @@ Hanson recoge los platos y pide que nadie se quede en el comedor después de med
     ("Primera noche", """
 Las luces del dormitorio se apagan. El interruptor hace el ruido de un interruptor perfectamente inútil.|Abrir la puerta|Probar otra vez|Hace el mismo ruido con más confianza.
 Algo arrastra los pies por el pasillo.|Avisar al cuarto de al lado|Preguntar si busca pantuflas|Se oye arrastrar un pie menos.
-Brenda sale con una linterna que ilumina principalmente a Brenda.|Alumbrar el pasillo|Preguntar dónde compró la linterna|En la sección de espejos, casi seguro.
+Un gato negro sale de la oscuridad y mira a Cindy como si ella hubiera entrado en su cuarto. A juzgar por la cara del gato, tal vez sí.|Retroceder a la puerta|Hacerle «pspsps»|El gato se queda quieto. Cindy acaba de perder una discusión en la que solo habló ella.
 El comunicador de Dwight recoge una voz entre pitidos.|Guardar la grabación|Cambiar de canal|El otro canal transmite el mismo pitido con música de espera.
 Theo pregunta si alguien vio a Buddy bajar por la escalera.|Ir a buscarlo juntos|Mandarle un mensaje|Buddy responde «ya bajo», desde el piso de abajo.
-Una puerta se abre y del otro lado hay otro pasillo idéntico.|Marcar la puerta|Saludar al pasillo|El eco saluda con más ganas.
-Ray cree que vio moverse un cuadro.|Examinar el marco|Pedirle que se quede quieto|El cuadro se inclina apenas. Es un esfuerzo.
-El frío aumenta junto a una rejilla en la pared.|Comprobar de dónde viene|Acercar la almohada|La almohada tapa el frío y deja salir un silbido.
+Ray encuentra un payaso de juguete junto a la cama. Lo deja en una silla mirando hacia la pared.|Dejarlo en la silla|Preguntarle si está castigado|Cuando Ray se da la vuelta, el payaso ya está mirando hacia la cama.
+Algo se mueve debajo de la cama. Ray se agacha lo justo para ver que la silla está vacía.|Llamar al grupo|Dejar una nota al payaso|La nota dice «si vas a dormir aquí, te toca hacer la cama».
+Ray vuelve a ver la sonrisa del payaso. Le parece una falta de respeto que sea el único que se esté divirtiendo.|Salir al corredor|Devolverle la sonrisa|Ray aguanta dos segundos y decide que acaba de perder por goleada.
 Cindy oye dos golpes. Theo responde al primero desde el otro extremo.|Reunir al grupo antes de bajar|Ir a ver qué suena|Era Theo golpeando la barandilla para que dejen de dispersarse.
-Bajo la escalera hay una puerta con luz al fondo.|Abrir la puerta|Tocar primero|Dwight pide un minuto. Luego recuerda que la puerta es suya.
+Bajo la escalera de piedra hay una puerta que lleva al sótano.|Abrir la puerta|Tocar primero|Dwight pide un minuto. Luego recuerda que la puerta es suya.
 """),
     ("El laboratorio", """
 Debajo de Hell House hay un laboratorio. Cindy cuenta más aparatos que participantes en el supuesto estudio del sueño.|Pedir explicaciones|Buscar las camas|Dwight señala una silla plegable con la palabra «cama».
@@ -177,7 +185,7 @@ Kane parece dispuesto a acercarse otro paso.|Retroceder hacia el tablero|Pedirle
 El profesor dice que le gustaría conservar los datos aunque pierdan la máquina.|Guardar el último registro|Recordarle que hay cosas más urgentes|El profesor guarda primero la taza. Así entienden sus prioridades.
 Ray avisa que la puerta lateral empieza a cerrarse.|Mantener el paso despejado|Preguntar por la silla de antes|La silla se tomó el día libre justo al final de su turno.
 Dwight señala el mando y la salida. Entre ambos hay un interruptor rojo con una etiqueta del tamaño de una mano.|Leer la etiqueta|Mirar el color|Es tan rojo que hasta el fantasma se aparta un poco.
-Cindy se queda junto al tablero mientras todos esperan su decisión.|Repasar el plan|Pedir un segundo para respirar|Brenda también se toma un segundo. Era el primero de toda la noche.
+Dwight se queda junto al tablero mientras todos esperan que Cindy tome una decisión.|Repasar el plan|Pedir un segundo para respirar|Brenda también se toma un segundo. Era el primero de toda la noche.
 """),
 )
 
@@ -233,20 +241,27 @@ FINALES = {
 }
 
 
+def ruta_captura(marca):
+    return f"scaryMovie2/Captura de pantalla {marca}.png"
+
+
 def construir_ruta():
     escenas = {}
     decisiones = [
-        (capitulo, posicion, linea.split("|"))
-        for capitulo, bloque in BLOQUES
-        for posicion, linea in enumerate(bloque.strip().splitlines(), start=1)
+        (capitulo, posicion, linea.split("|"), captura)
+        for (capitulo, bloque), capturas in zip(BLOQUES, CAPTURAS_PRINCIPALES, strict=True)
+        for posicion, (linea, captura) in enumerate(
+            zip(bloque.strip().splitlines(), capturas, strict=True), start=1
+        )
     ]
-    for numero, (capitulo, posicion, datos) in enumerate(decisiones, start=1):
+    for numero, (capitulo, posicion, datos, captura) in enumerate(decisiones, start=1):
         narracion, opcion_a, opcion_b, replica = datos
         clave = "sm2_entrada" if numero == 1 else f"sm2_{numero:03}"
         siguiente = f"sm2_{numero + 1:03}" if numero < len(decisiones) else "sm2_eleccion_final"
         desvio = "sm2_secreta_01" if (capitulo, posicion) == ("Llegada", 2) else siguiente
         escenas[clave] = {
             "pregunta": narracion,
+            "imagen": ruta_captura(captura),
             "opciones": [(opcion_a, siguiente), (opcion_b, desvio)],
             "replica": replica,
             "puntos": tuple(
@@ -257,6 +272,7 @@ def construir_ruta():
 
     escenas["sm2_eleccion_final"] = {
         "pregunta": "Cindy tiene que decidir. Puede activar la trampa y confiar en las pruebas reunidas, o dejar el experimento y confiar en cómo se organizó el grupo. También está el interruptor rojo. Su etiqueta dice «NO PULSAR».",
+        "imagen": ruta_captura(CAPTURA_ELECCION_FINAL),
         "opciones": [
             ("Activar la trampa", "sm2_final_evidencia"),
             ("Evacuar al grupo", "sm2_final_rescate"),
@@ -265,7 +281,9 @@ def construir_ruta():
     }
 
     lineas_secretas = RUTA_SECRETA.strip().splitlines()
-    for numero, linea in enumerate(lineas_secretas, start=1):
+    for numero, (linea, captura) in enumerate(
+        zip(lineas_secretas, CAPTURAS_SECRETAS, strict=True), start=1
+    ):
         narracion, opcion_a, opcion_b, replica = linea.split("|")
         siguiente = f"sm2_secreta_{numero + 1:02}"
         opciones = [(opcion_a, siguiente), (opcion_b, siguiente)]
@@ -273,6 +291,7 @@ def construir_ruta():
             opciones = [(opcion_a, "sm2_final_desayuno"), (opcion_b, "sm2_final_loro")]
         escenas[f"sm2_secreta_{numero:02}"] = {
             "pregunta": narracion,
+            "imagen": ruta_captura(captura),
             "opciones": opciones,
             "replica": replica,
         }
@@ -281,6 +300,7 @@ def construir_ruta():
         secreta = nombre in {"desayuno", "loro"}
         escena = {
             "pregunta": narracion,
+            "imagen": ruta_captura(CAPTURAS_FINALES[nombre]),
             "opciones": [
                 ("Repetir ruta secreta" if secreta else "Volver a jugar",
                  "sm2_secreta_01" if secreta else "sm2_entrada"),
@@ -292,6 +312,4 @@ def construir_ruta():
             escena["variante_final"] = (tipo, variantes[0])
         escenas[f"sm2_final_{nombre}"] = escena
 
-    for escena in escenas.values():
-        escena["imagen"] = "scaryMovie2/ejemplo.jpg"
     return escenas

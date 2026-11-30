@@ -1,5 +1,7 @@
 # Mapa de decisiones — *Scary Movie* (película 1)
 
+> Este documento conserva el borrador inicial. El [mapa actualizado de las dos películas y sus finales](README.md#mapa-de-rutas) está en el README.
+
 Plan inicial de 150 decisiones en orden cronológico. Los identificadores `SM1_001`–`SM1_150` pueden usarse como claves del diccionario `ESCENAS`. Cada bloque propone una captura reutilizable: todas las preguntas del bloque comparten el mismo nombre de imagen. Las opciones representan desvíos inventados para el juego dentro de una situación que sí aparece en pantalla; no son sucesos adicionales de la película.
 
 ## Cómo leer los destinos

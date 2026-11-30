@@ -6,8 +6,7 @@ from PIL import Image, ImageOps, ImageTk
 from ruta_scary_movie_2 import construir_ruta
 
 CARPETA = Path(__file__).parent
-TOTAL_CAPTURAS = 36
-PUNTOS_PARA_FINAL = {"pruebas": 8, "equipo": 9}
+PUNTOS_PARA_FINAL = {"pruebas": 8, "equipo": 9, "pistas_sm1": 4, "apoyo_sm1": 4}
 
 # Cada elemento contiene la pregunta y el texto de sus dos botones.
 PREGUNTAS = [
@@ -66,7 +65,7 @@ PREGUNTAS = [
     ("¿Avisa a Buffy de sus sospechas o espera a verla?", "Avisa a Buffy", "Espera a verla"),
     ("¿Guarda una nota amenazante o la muestra al grupo?", "Guarda la nota", "La muestra al grupo"),
 
-    ("¿Cindy acompaña a Brenda o se queda en casa?", "Acompaña a Brenda", "Se queda en casa"),
+    ("¿Cindy entra al cine con Brenda o se detiene a mirar la cartelera?", "Entra con Brenda", "Mira la cartelera"),
     ("¿Se sienta junto a Brenda o cerca de la salida?", "Se sienta junto a Brenda", "Se sienta cerca de la salida"),
     ("¿Le pide que deje de hablar o se ríe con ella?", "Le pide que pare", "Se ríe con ella"),
     ("¿Se concentra en la película o vigila el lugar?", "Ve la película", "Vigila el lugar"),
@@ -75,7 +74,7 @@ PREGUNTAS = [
     ("¿Busca a Brenda si se separan o espera a que vuelva?", "Busca a Brenda", "Espera a que vuelva"),
     ("¿Avisa al personal de seguridad o intenta resolverlo por su cuenta?", "Avisa a seguridad", "Lo resuelve por su cuenta"),
     ("¿Sale por la puerta principal o busca otra salida?", "Sale por la puerta principal", "Busca otra salida"),
-    ("¿Vuelve a entrar a la sala o espera afuera?", "Vuelve a entrar", "Espera afuera"),
+    ("¿Espera a Brenda dentro de la sala o en el vestíbulo?", "Espera en la sala", "Espera en el vestíbulo"),
 
     ("¿Le enseña la nota a Brenda o se la guarda?", "Se la enseña a Brenda", "Se la guarda"),
     ("¿Le cuenta a Bobby lo que vio o espera?", "Se lo cuenta a Bobby", "Espera"),
@@ -84,11 +83,11 @@ PREGUNTAS = [
     ("¿Llama a la policía o piensa que puede ser una broma?", "Llama a la policía", "Piensa que es una broma"),
     ("¿Sale a revisar el exterior o se queda dentro?", "Revisa el exterior", "Se queda dentro"),
     ("¿Sigue al sospechoso o vuelve con el grupo?", "Sigue al sospechoso", "Vuelve con el grupo"),
-    ("¿Guarda la nota como evidencia o la rompe?", "Guarda la nota", "La rompe"),
+    ("¿Guarda la nota como evidencia o la deja en el pupitre?", "Guarda la nota", "La deja en el pupitre"),
     ("¿Le pregunta a Gail si sabe algo o la evita?", "Pregunta a Gail", "Evita a Gail"),
     ("¿Se va de la escuela acompañada o sola?", "Se va acompañada", "Se va sola"),
 
-    ("¿Cindy acompaña a Buffy o le pide que no participe?", "Acompaña a Buffy", "Le pide que no participe"),
+    ("¿Cindy acompaña a Buffy antes del concurso o la saluda desde el público?", "Acompaña a Buffy", "La saluda desde el público"),
     ("¿Se sienta cerca del escenario o cerca de la salida?", "Cerca del escenario", "Cerca de la salida"),
     ("¿Mira el espectáculo o vigila al público?", "Mira el espectáculo", "Vigila al público"),
     ("¿Le hace una seña a Buffy o espera a que termine?", "Le hace una seña", "Espera a que termine"),
@@ -96,7 +95,7 @@ PREGUNTAS = [
     ("¿Busca a Greg entre el público o se queda con Brenda?", "Busca a Greg", "Se queda con Brenda"),
     ("¿Sube al escenario para ayudar a Buffy o busca ayuda?", "Sube al escenario", "Busca ayuda"),
     ("¿Usa el micrófono para alertar a todos o se lo entrega al organizador?", "Usa el micrófono", "Lo entrega al organizador"),
-    ("¿Sale del lugar con Buffy o vuelve a reunirse con el grupo?", "Sale con Buffy", "Vuelve con el grupo"),
+    ("¿Espera noticias de Buffy o vuelve a reunirse con el grupo?", "Espera noticias", "Vuelve con el grupo"),
     ("¿Espera a que el lugar se vacíe o se marcha de inmediato?", "Espera a que se vacíe", "Se marcha de inmediato"),
 
     ("¿Cindy llama a la policía o a sus amigos?", "Llama a la policía", "Llama a sus amigos"),
@@ -146,7 +145,7 @@ PREGUNTAS = [
     ("¿Cindy se queda con el grupo o se aparta con Bobby?", "Se queda con el grupo", "Se aparta con Bobby"),
     ("¿Habla con Brenda o busca a Ray?", "Habla con Brenda", "Busca a Ray"),
     ("¿Le pregunta a Bobby por sus sospechas o intenta relajarse?", "Pregunta a Bobby", "Intenta relajarse"),
-    ("¿Acepta quedarse en la fiesta o se va temprano?", "Se queda en la fiesta", "Se va temprano"),
+    ("¿Se queda en el centro de la fiesta o va a un lugar más tranquilo de la casa?", "Se queda en la fiesta", "Busca un lugar tranquilo"),
     ("¿Busca a Shorty o deja que siga con sus amigos?", "Busca a Shorty", "Lo deja con sus amigos"),
     ("¿Se queda en una habitación iluminada o revisa el ruido de la casa?", "Se queda en una habitación iluminada", "Revisa el ruido"),
     ("¿Cierra la puerta o deja una salida libre?", "Cierra la puerta", "Deja una salida libre"),
@@ -174,41 +173,166 @@ PREGUNTAS = [
     ("¿Se fija en el vehículo que se aproxima o sigue corriendo?", "Mira el vehículo", "Sigue corriendo"),
     ("¿Intenta pedir ayuda al conductor o se aparta?", "Pide ayuda al conductor", "Se aparta"),
     ("¿Mira hacia atrás o se concentra en escapar?", "Mira hacia atrás", "Se concentra en escapar"),
-    ("¿El juego termina con Cindy escapando o con el final cómico de la película?", "Cindy escapa", "Muestra el final cómico"),
+    ("Cindy ve a Doofy alejarse. Puede presentar sus pistas o pedir apoyo para salir. También puede seguirlo sola.", "Presentar las pistas", "Pedir apoyo"),
 ]
 
+# Una captura por pregunta, seleccionada según la situación de cada bloque.
+CAPTURAS_SM1 = (
+    (1, 2, 1, 1, 2, 3, 2, 1, 2, 2),
+    (4, 4, 5, 5, 5, 6, 4, 5, 6, 6),
+    (7,) * 10,
+    (8, 8, 8, 8, 10, 8, 8, 8, 8, 8),
+    (8, 8, 9, 10, 8, 8, 8, 8, 8, 15),
+    (11, 12, 13, 13, 12, 11, 13, 13, 11, 11),
+    (15, 16, 17, 16, 16, 17, 17, 15, 16, 16),
+    (18, 18, 19, 19, 20, 18, 20, 19, 18, 19),
+    (22, 21, 21, 21, 21, 22, 22, 21, 23, 21),
+    (24, 24, 24, 25, 25, 24, 25, 24, 25, 24),
+    (26, 26, 27, 28, 28, 26, 28, 26, 26, 28),
+    (26, 26, 26, 28, 28, 28, 26, 26, 28, 28),
+    (29, 29, 31, 30, 30, 32, 32, 32, 32, 31),
+    (32, 32, 33, 33, 34, 34, 34, 33, 34, 34),
+    (35, 36, 35, 35, 35, 35, 35, 35, 35, 35),
+)
+
+CONTEXTOS_SM1 = (
+    "Drew está sola en casa cuando un desconocido llama.",
+    "La llamada termina y Drew se da cuenta de que alguien está dentro de la casa.",
+    "Tras el ataque a Drew, la historia sigue a su compañera Cindy. Esa noche, Bobby aparece en su ventana.",
+    "Al día siguiente, Gail cubre el caso de Drew afuera de la escuela.",
+    "Cindy se reúne con su grupo cerca de la fuente. La noticia les recuerda un accidente del año pasado.",
+    "Esa noche, Cindy y Brenda llegan al cine. Queda poco para que empiece la función.",
+    "De vuelta en la escuela, Cindy recibe una nota que parece aludir al accidente.",
+    "Más tarde se celebra el concurso de Buffy. Cindy llega a tiempo para verla subir al escenario.",
+    "Al volver a casa, Cindy oye un ruido y sospecha que alguien entró.",
+    "La policía detiene a Bobby. Cindy llega a la comisaría para entender qué pasó.",
+    "En la escuela, Buffy se queda sola en el vestidor y oye pasos cerca.",
+    "Cindy busca a Ray en el pasillo, junto a los baños de la escuela.",
+    "Horas después, Cindy se reúne con sus amigos en la fiesta.",
+    "La fiesta se dispersa. Bobby y Ray se quedan con Cindy y empiezan a explicar lo ocurrido.",
+    "Tras salir de la casa, Cindy llega a la comisaría y empieza a sospechar de Doofy.",
+)
+
+# Número de pregunta, opción que cuenta y tipo de avance.
+DECISIONES_SM1 = {
+    28: (1, "pistas_sm1"), 32: (0, "pistas_sm1"), 34: (0, "apoyo_sm1"),
+    39: (0, "apoyo_sm1"), 42: (0, "pistas_sm1"), 45: (0, "apoyo_sm1"),
+    57: (0, "apoyo_sm1"), 58: (0, "apoyo_sm1"), 61: (0, "apoyo_sm1"),
+    68: (0, "pistas_sm1"), 70: (0, "apoyo_sm1"), 75: (0, "apoyo_sm1"),
+    87: (0, "pistas_sm1"), 93: (0, "apoyo_sm1"), 95: (0, "pistas_sm1"),
+    97: (1, "pistas_sm1"), 99: (0, "pistas_sm1"), 113: (0, "apoyo_sm1"),
+    118: (1, "apoyo_sm1"), 121: (0, "apoyo_sm1"), 128: (0, "apoyo_sm1"),
+    133: (1, "pistas_sm1"), 139: (0, "apoyo_sm1"), 140: (0, "pistas_sm1"),
+}
+
+REPLICAS_SM1 = {
+    9: "Al otro lado hay un silencio incómodo. Drew acaba de decir «buenas noches» a alguien que claramente no piensa dormir.",
+    24: "Cindy cambia de tema y descubre que Bobby tampoco se preparó para el tema nuevo.",
+    36: "Cindy deja el periódico. Por una vez, las malas noticias pueden esperar a que termine el recreo.",
+    53: "Brenda baja la voz para reírse. Es exactamente el mismo volumen, pero ahora tiene la mano en la boca.",
+    65: "Si era una broma, a quien la escribió le sobraban ganas y le hacía falta un remate.",
+    73: "Cindy mira al público. Un señor está aplaudiendo antes de que empiece el número y ya se cansó.",
+    125: "Shorty levanta su vaso desde el otro extremo de la fiesta. Al menos alguien sabe dónde está.",
+}
+
+RUTA_SECRETA_SM1 = (
+    ("Brenda entra con Cindy a la cabina del cine. Alguien dejó una caja marcada «Premios para el público».", "Abrir la caja", "Leer la letra pequeña", "Los premios son para quien devuelva la caja.", 11),
+    ("Dentro hay un control con dos botones y una nota que dice «El de la izquierda funciona a veces».", "Probar el control", "Preguntar cuándo funciona", "Brenda dice que a veces los jueves.", 12),
+    ("Se enciende el micrófono de la cabina. La sala entera oye a Cindy decir que el micrófono seguro no funciona.", "Bajar el volumen", "Saludar al público", "Desde la sala, alguien pide que empiece la función.", 13),
+    ("La pantalla muestra el vestíbulo en vez de la película.", "Buscar el interruptor", "Presentar el vestíbulo", "Brenda anuncia que la caja de palomitas hace su debut.", 14),
+    ("Una fila entera se pone de pie. Cindy tarda un segundo en darse cuenta de que solo quieren ver la pantalla.", "Restablecer la proyección", "Agradecer la ovación", "Nadie aplaude, pero una persona vuelve a sentarse.", 13),
+    ("El encargado llama a la puerta. Quiere saber quién pidió una función especial.", "Abrir la puerta", "Decir que fue el control", "El encargado pide ver la entrada del control.", 11),
+    ("Brenda encuentra un cartel de objetos perdidos. Alguien anotó «una película, aproximadamente dos horas».", "Buscar la copia correcta", "Anotar el control", "Brenda dice que antes tienen que perderlo oficialmente.", 12),
+    ("Cindy consigue dejar la película lista. El público lleva tanto tiempo esperando que aplaude hasta el aviso de apagar los teléfonos.", "Dejar correr la película", "Apagar tu teléfono", "El encargado pregunta si puede dejar el suyo en vibración.", 14),
+    ("Al terminar la función, el encargado ofrece agradecerles la ayuda por el micrófono.", "Escuchar el anuncio", "Pedir que diga sus nombres", "El encargado apunta «Cindy y la del control».", 13),
+    ("El público está de buen humor. Brenda propone aprovecharlo antes de que el encargado vuelva a poner los anuncios.", "Dar una función extra", "Salir con las palomitas", "", 12),
+)
+
 ESCENAS = {}
+capturas_principales_sm1 = [captura for bloque in CAPTURAS_SM1 for captura in bloque]
 for numero, (pregunta, opcion_a, opcion_b) in enumerate(PREGUNTAS, start=1):
     id_escena = f"sm1_{numero:03}"
     id_siguiente = f"sm1_{numero + 1:03}"
     id_alternativa = f"sm1_{numero + 2:03}"
 
-    if numero == 149:
-        id_alternativa = "final"
-    elif numero == 150:
-        id_siguiente = "final"
-        id_alternativa = "final"
-
-    numero_captura = (numero - 1) * TOTAL_CAPTURAS // len(PREGUNTAS) + 1
-    ESCENAS[id_escena] = {
+    numero_captura = capturas_principales_sm1[numero - 1]
+    opciones = [(opcion_a, id_siguiente), (opcion_b, id_alternativa)]
+    if numero % 10 == 9:
+        opciones[1] = (opcion_b, id_siguiente)
+    if numero == 49:
+        opciones.append(("Ir a la cabina con Brenda", "sm1_secreta_01"))
+    elif numero % 10 == 0:
+        opciones[1] = (opcion_b, id_siguiente)
+    if numero == 150:
+        opciones = [
+            (opcion_a, "sm1_final_pistas"),
+            (opcion_b, "sm1_final_apoyo"),
+            ("Seguir a Doofy a solas", "sm1_final_malo"),
+        ]
+    escena = {
         "pregunta": pregunta,
         "imagen": f"scaryMovie1/captura_{numero_captura:02}.jpeg",
-        "opciones": [
-            (opcion_a, id_siguiente),
-            (opcion_b, id_alternativa),
-        ],
+        "opciones": opciones,
+    }
+    if numero % 10 == 1:
+        escena["pregunta"] = f"{CONTEXTOS_SM1[numero // 10]}\n\n{pregunta}"
+    if numero in DECISIONES_SM1:
+        opcion_puntuada, tipo = DECISIONES_SM1[numero]
+        escena["puntos"] = (tipo,)
+        escena["opcion_puntuada"] = opcion_puntuada
+    if numero in REPLICAS_SM1:
+        escena["replica"] = REPLICAS_SM1[numero]
+    ESCENAS[id_escena] = escena
+
+for numero, (pregunta, opcion_a, opcion_b, replica, captura) in enumerate(RUTA_SECRETA_SM1, start=1):
+    siguiente = f"sm1_secreta_{numero + 1:02}"
+    destinos = ("sm1_final_funcion", "sm1_final_palomitas") if numero == len(RUTA_SECRETA_SM1) else (siguiente, siguiente)
+    ESCENAS[f"sm1_secreta_{numero:02}"] = {
+        "pregunta": pregunta, "replica": replica,
+        "imagen": f"scaryMovie1/captura_{captura:02}.jpeg",
+        "opciones": [(opcion_a, destinos[0]), (opcion_b, destinos[1])],
     }
 
-ESCENAS["final"] = {
-    "pregunta": "Fin de la ruta de Scary Movie 1. ¿Qué quieres hacer?",
-    "imagen": f"scaryMovie1/captura_{TOTAL_CAPTURAS:02}.jpeg",
-    "opciones": [("Volver a jugar", "sm1_001"), ("Menú principal", "menu")],
-}
+FINALES_SM1 = (
+    ("pistas", 36,
+     "Cindy presenta sus pistas. La policía comprueba que la historia de Doofy no cuadra y Gail da la noticia antes de que él pueda inventarse otra coartada.",
+     ("pistas_sm1", "Cindy presenta sus pistas. La policía abre un informe, pero sin pruebas suficientes Doofy desaparece antes de que puedan localizarlo.")),
+    ("apoyo", 35,
+     "Cindy pide apoyo y sus amigos llegan porque ya sabían dónde buscarla. Salen juntos mientras Gail y la policía se ocupan del caso.",
+     ("apoyo_sm1", "Cindy pide apoyo, pero sus amigos no saben dónde encontrarla. Gail la recoge y Cindy sale a salvo. El grupo se entera de lo ocurrido por el noticiero.")),
+    ("malo", 35,
+     "Cindy sigue a Doofy sola. Antes de alcanzarlo, pierde de vista el coche y queda en medio de la calle. Suena un claxon y la escena corta a negro.", None),
+    ("funcion", 14,
+     "Brenda anuncia una segunda función. Cuando llegan los créditos, el público pide otra vez el número del vestíbulo. El encargado empieza a cobrar entrada por las dos cosas.", None),
+    ("palomitas", 11,
+     "Cindy y Brenda salen con las palomitas. Al día siguiente, el encargado anuncia que no sabe quién salvó la función, pero que sí sabe quién se llevó el balde familiar.", None),
+)
+
+for clave, captura, narracion, variante in FINALES_SM1:
+    inicio = "sm1_secreta_01" if clave in {"funcion", "palomitas"} else "sm1_intro"
+    escena = {
+        "pregunta": narracion,
+        "imagen": f"scaryMovie1/captura_{captura:02}.jpeg",
+        "opciones": [("Volver a jugar", inicio), ("Menú principal", "menu")],
+    }
+    if variante:
+        escena["variante_final"] = variante
+    ESCENAS[f"sm1_final_{clave}"] = escena
 
 ESCENAS.update({
     "menu": {
-        "pregunta": "¿Con qué juego quieres empezar?",
-        "opciones": [("Scary Movie 1", "sm1_001"), ("Scary Movie 2", "sm2_entrada")],
+        "pregunta": "¿Con qué juego quieres empezar?\nElige con el ratón o pulsa el número de la opción.",
+        "opciones": [("Scary Movie 1", "sm1_intro"), ("Scary Movie 2", "sm2_intro")],
+    },
+    "sm1_intro": {
+        "pregunta": "Scary Movie 1\nDrew recibe una llamada inquietante en su casa. Al día siguiente, Cindy y sus amigos tendrán que descubrir quién los amenaza y qué relación tiene con un accidente del año anterior.",
+        "imagen": "scaryMovie1/captura_02.jpeg",
+        "opciones": [("Empezar", "sm1_001")],
+    },
+    "sm2_intro": {
+        "pregunta": "Scary Movie 2\nCindy llega a la universidad y acepta participar con sus amigos en un estudio sobre el sueño en Hell House. La mansión guarda un secreto que empezó años antes, con Megan.",
+        "imagen": "scaryMovie2/Captura de pantalla 2026-11-30 003221.png",
+        "opciones": [("Empezar", "sm2_entrada")],
     },
 })
 
@@ -260,6 +384,7 @@ class Juego:
         self.etiqueta_pregunta.pack(padx=18, pady=(14, 8))
         self.marco_opciones = tk.Frame(panel, bg="#101010")
         self.marco_opciones.pack(padx=12, pady=(0, 12))
+        self.aviso = tk.Label(panel, bg="#101010", fg="#ffd09a", font=("Arial", 11))
 
         self.ruta_imagen = None
         self.imagen_original = None
@@ -267,6 +392,7 @@ class Juego:
         self.modo_narrativo = False
         self.puntos = dict.fromkeys(PUNTOS_PARA_FINAL, 0)
         self.lienzo.bind("<Configure>", self.redibujar)
+        self.ventana.bind("<KeyPress>", self.elegir_con_tecla)
         self.mostrar("menu")
 
     def redibujar(self, evento=None):
@@ -301,9 +427,35 @@ class Juego:
         self.etiqueta_pregunta.configure(wraplength=ancho_panel - 36)
         self.lienzo.itemconfigure(self.panel, width=ancho_panel)
         self.lienzo.coords(self.panel, ancho // 2, alto - 16)
+        self.acomodar_opciones(ancho_panel)
+
+    def acomodar_opciones(self, ancho_panel):
+        botones = self.marco_opciones.winfo_children()
+        ancho_botones = sum(boton.winfo_reqwidth() + 10 for boton in botones)
+        apilar = self.modo_narrativo or len(botones) > 2 or ancho_botones > ancho_panel - 24
+        for boton in botones:
+            boton.pack(
+                side="top" if apilar else "left",
+                fill="x" if apilar else "none",
+                padx=5,
+                pady=3 if apilar else 0,
+            )
+
+    def elegir_con_tecla(self, evento):
+        tecla = evento.char
+        if not tecla or tecla.isspace() or not tecla.isprintable():
+            return
+        botones = self.marco_opciones.winfo_children()
+        if tecla in "123456789" and int(tecla) <= len(botones):
+            botones[int(tecla) - 1].invoke()
+        else:
+            rango = "1" if len(botones) == 1 else f"un número del 1 al {len(botones)}"
+            self.aviso.configure(text=f"Opción inválida. Elige {rango} o usa un botón.")
+            self.aviso.pack(padx=8, pady=(0, 8))
+        return "break"
 
     def elegir(self, escena, indice, destino):
-        if indice == 0:
+        if indice == escena.get("opcion_puntuada", 0):
             for tipo in escena.get("puntos", ()):
                 self.puntos[tipo] += 1
         replica = escena.get("replica", "") if indice == 1 else ""
@@ -311,7 +463,8 @@ class Juego:
 
     def mostrar(self, id_escena, replica=""):
         escena = ESCENAS[id_escena]
-        if id_escena in {"menu", "sm2_entrada"}:
+        self.aviso.pack_forget()
+        if id_escena in {"menu", "sm1_001", "sm2_entrada"}:
             self.puntos = dict.fromkeys(PUNTOS_PARA_FINAL, 0)
         modo_narrativo = id_escena.startswith("sm2_")
         cambio_de_modo = modo_narrativo != self.modo_narrativo
@@ -333,7 +486,7 @@ class Juego:
             narracion = f"{replica}\n\n{narracion}"
         for elemento in (self.sombra, self.narracion):
             self.lienzo.itemconfigure(elemento, text=narracion, state=estado)
-        self.etiqueta_pregunta.config(text=escena["pregunta"])
+        self.etiqueta_pregunta.config(text=narracion if not modo_narrativo else escena["pregunta"])
 
         nombre_imagen = escena.get("imagen")
         ruta_imagen = CARPETA / "imagenes" / nombre_imagen if nombre_imagen else None
@@ -357,14 +510,13 @@ class Juego:
         for indice, (texto_opcion, siguiente_escena) in enumerate(opciones):
             boton = ttk.Button(
                 self.marco_opciones,
-                text=texto_opcion,
+                text=f"{indice + 1}. {texto_opcion}",
                 style="Narrativa.TButton" if modo_narrativo else "Opcion.TButton",
                 command=lambda eleccion=indice, destino=siguiente_escena: self.elegir(escena, eleccion, destino),
             )
-            if modo_narrativo:
-                boton.pack(fill="x", padx=5, pady=3)
-            else:
-                boton.pack(side="left", padx=5)
+            boton.pack()
+        ancho_panel = min(self.lienzo.winfo_width() - 32, 780)
+        self.acomodar_opciones(ancho_panel)
 
 
 if __name__ == "__main__":
