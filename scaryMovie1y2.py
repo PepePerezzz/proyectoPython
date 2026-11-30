@@ -3,8 +3,11 @@ from tkinter import ttk
 from pathlib import Path
 from PIL import Image, ImageOps, ImageTk
 
+from ruta_scary_movie_2 import construir_ruta
+
 CARPETA = Path(__file__).parent
 TOTAL_CAPTURAS = 36
+PUNTOS_PARA_FINAL = {"pruebas": 8, "equipo": 9}
 
 # Cada elemento contiene la pregunta y el texto de sus dos botones.
 PREGUNTAS = [
@@ -189,7 +192,7 @@ for numero, (pregunta, opcion_a, opcion_b) in enumerate(PREGUNTAS, start=1):
     numero_captura = (numero - 1) * TOTAL_CAPTURAS // len(PREGUNTAS) + 1
     ESCENAS[id_escena] = {
         "pregunta": pregunta,
-        "imagen": f"captura_{numero_captura:02}.jpeg",
+        "imagen": f"scaryMovie1/captura_{numero_captura:02}.jpeg",
         "opciones": [
             (opcion_a, id_siguiente),
             (opcion_b, id_alternativa),
@@ -197,10 +200,19 @@ for numero, (pregunta, opcion_a, opcion_b) in enumerate(PREGUNTAS, start=1):
     }
 
 ESCENAS["final"] = {
-    "pregunta": "Fin de la ruta de Scary Movie 1. ¿Quieres volver a empezar?",
-    "imagen": f"captura_{TOTAL_CAPTURAS:02}.jpeg",
-    "opciones": [("Volver al inicio", "sm1_001")],
+    "pregunta": "Fin de la ruta de Scary Movie 1. ¿Qué quieres hacer?",
+    "imagen": f"scaryMovie1/captura_{TOTAL_CAPTURAS:02}.jpeg",
+    "opciones": [("Volver a jugar", "sm1_001"), ("Menú principal", "menu")],
 }
+
+ESCENAS.update({
+    "menu": {
+        "pregunta": "¿Con qué juego quieres empezar?",
+        "opciones": [("Scary Movie 1", "sm1_001"), ("Scary Movie 2", "sm2_entrada")],
+    },
+})
+
+ESCENAS.update(construir_ruta())
 
 
 class Juego:
@@ -226,9 +238,15 @@ class Juego:
             background=[("pressed", "#6e202b"), ("active", "#923240")],
         )
 
+        estilo.configure("Narrativa.TButton", background="#17323d", foreground="#f5f5f5",
+                         font=("Consolas", 12), padding=(12, 8))
+        estilo.map("Narrativa.TButton", background=[("active", "#355968")])
+
         self.lienzo = tk.Canvas(ventana, bg="#080808", highlightthickness=0)
         self.lienzo.pack(fill="both", expand=True, padx=14, pady=14)
         self.fondo = self.lienzo.create_image(0, 0, anchor="nw")
+        self.sombra = self.lienzo.create_text(0, 0, anchor="nw", fill="#061017", state="hidden")
+        self.narracion = self.lienzo.create_text(0, 0, anchor="nw", fill="#f6f4f1", state="hidden")
 
         panel = tk.Frame(self.lienzo, bg="#101010")
         self.panel = self.lienzo.create_window(0, 0, anchor="s", window=panel)
@@ -244,9 +262,12 @@ class Juego:
         self.marco_opciones.pack(padx=12, pady=(0, 12))
 
         self.ruta_imagen = None
+        self.imagen_original = None
         self.imagen_actual = None
+        self.modo_narrativo = False
+        self.puntos = dict.fromkeys(PUNTOS_PARA_FINAL, 0)
         self.lienzo.bind("<Configure>", self.redibujar)
-        self.mostrar("sm1_001")
+        self.mostrar("menu")
 
     def redibujar(self, evento=None):
         ancho = self.lienzo.winfo_width()
@@ -254,25 +275,77 @@ class Juego:
         if ancho < 2 or alto < 2:
             return
 
-        fondo = ImageOps.fit(self.imagen_original, (ancho, alto), Image.Resampling.LANCZOS)
-        self.imagen_actual = ImageTk.PhotoImage(fondo, master=self.ventana)
-        self.lienzo.itemconfigure(self.fondo, image=self.imagen_actual)
+        if self.imagen_original is not None:
+            fondo = ImageOps.fit(self.imagen_original, (ancho, alto), Image.Resampling.LANCZOS)
+            if self.modo_narrativo:
+                fondo = Image.blend(fondo, Image.new("RGB", fondo.size, "#071d28"), 0.62)
+            self.imagen_actual = ImageTk.PhotoImage(fondo, master=self.ventana)
+            self.lienzo.itemconfigure(self.fondo, image=self.imagen_actual)
+        else:
+            self.lienzo.itemconfigure(self.fondo, image="")
+            self.imagen_actual = None
+
+        if self.modo_narrativo:
+            ancho_texto = min(int(ancho * 0.64), 960)
+            izquierda = (ancho - ancho_texto) // 2
+            arriba = max(22, int(alto * 0.04))
+            fuente = ("Consolas", -max(16, min(25, ancho // 56)))
+            for elemento, desplazamiento in ((self.sombra, 2), (self.narracion, 0)):
+                self.lienzo.coords(elemento, izquierda + desplazamiento, arriba + desplazamiento)
+                self.lienzo.itemconfigure(elemento, width=ancho_texto, font=fuente)
+            self.lienzo.itemconfigure(self.panel, width=0)
+            self.lienzo.coords(self.panel, ancho // 2, alto - 24)
+            return
 
         ancho_panel = min(ancho - 32, 780)
         self.etiqueta_pregunta.configure(wraplength=ancho_panel - 36)
         self.lienzo.itemconfigure(self.panel, width=ancho_panel)
         self.lienzo.coords(self.panel, ancho // 2, alto - 16)
 
-    def mostrar(self, id_escena):
-        escena = ESCENAS[id_escena]
+    def elegir(self, escena, indice, destino):
+        if indice == 0:
+            for tipo in escena.get("puntos", ()):
+                self.puntos[tipo] += 1
+        replica = escena.get("replica", "") if indice == 1 else ""
+        self.mostrar(destino, replica)
 
+    def mostrar(self, id_escena, replica=""):
+        escena = ESCENAS[id_escena]
+        if id_escena in {"menu", "sm2_entrada"}:
+            self.puntos = dict.fromkeys(PUNTOS_PARA_FINAL, 0)
+        modo_narrativo = id_escena.startswith("sm2_")
+        cambio_de_modo = modo_narrativo != self.modo_narrativo
+        self.modo_narrativo = modo_narrativo
+        if cambio_de_modo:
+            margen = 0 if modo_narrativo else 14
+            self.lienzo.pack_configure(padx=margen, pady=margen)
+            if modo_narrativo:
+                self.etiqueta_pregunta.pack_forget()
+            else:
+                self.etiqueta_pregunta.pack(before=self.marco_opciones, padx=18, pady=(14, 8))
+        estado = "normal" if modo_narrativo else "hidden"
+        narracion = escena["pregunta"]
+        if variante := escena.get("variante_final"):
+            tipo, texto_alternativo = variante
+            if self.puntos[tipo] < PUNTOS_PARA_FINAL[tipo]:
+                narracion = texto_alternativo
+        if replica:
+            narracion = f"{replica}\n\n{narracion}"
+        for elemento in (self.sombra, self.narracion):
+            self.lienzo.itemconfigure(elemento, text=narracion, state=estado)
         self.etiqueta_pregunta.config(text=escena["pregunta"])
 
-        ruta_imagen = CARPETA / "imagenes" / escena["imagen"]
-        if ruta_imagen != self.ruta_imagen:
-            with Image.open(ruta_imagen) as imagen:
-                self.imagen_original = ImageOps.exif_transpose(imagen).convert("RGB")
+        nombre_imagen = escena.get("imagen")
+        ruta_imagen = CARPETA / "imagenes" / nombre_imagen if nombre_imagen else None
+        cambio_de_imagen = ruta_imagen != self.ruta_imagen
+        if cambio_de_imagen:
+            if ruta_imagen is None:
+                self.imagen_original = None
+            else:
+                with Image.open(ruta_imagen) as imagen:
+                    self.imagen_original = ImageOps.exif_transpose(imagen).convert("RGB")
             self.ruta_imagen = ruta_imagen
+        if cambio_de_imagen or cambio_de_modo:
             self.redibujar()
 
         # Quita los botones de la escena anterior.
@@ -280,14 +353,18 @@ class Juego:
             widget.destroy()
 
         # Crea un botón por cada opción.
-        for texto_opcion, siguiente_escena in escena["opciones"]:
+        opciones = escena["opciones"]
+        for indice, (texto_opcion, siguiente_escena) in enumerate(opciones):
             boton = ttk.Button(
                 self.marco_opciones,
                 text=texto_opcion,
-                style="Opcion.TButton",
-                command=lambda destino=siguiente_escena: self.mostrar(destino),
+                style="Narrativa.TButton" if modo_narrativo else "Opcion.TButton",
+                command=lambda eleccion=indice, destino=siguiente_escena: self.elegir(escena, eleccion, destino),
             )
-            boton.pack(side="left", padx=5)
+            if modo_narrativo:
+                boton.pack(fill="x", padx=5, pady=3)
+            else:
+                boton.pack(side="left", padx=5)
 
 
 if __name__ == "__main__":
